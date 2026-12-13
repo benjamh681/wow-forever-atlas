@@ -1190,7 +1190,7 @@ const LAND_EDGES = [
   ["riverglades", "swamp", "Redridge Pass, or a swim south of Wheeler's Grange", "r"],
   ["riverglades", "badlands", "the border north of Twilight's Shroud", "r"],
   ["hinterlands", "wpl", "the path north-west of the Hinterlands", "r"],
-  ["redridge", "swamp", "Redridge Pass", "r"],
+  ["redridge", "swamp", "Redridge Pass, the high road in the east", "r", "The only way between the valley and the high road is a path in the north-east, from 77, 33 to 64, 24."],
   ["mulgore", "stonetalon", "the path north from Skywatcher Plateau", "r"],
   ["mulgore", "desolace", "the path west from Skywatcher Plateau", "r"],
 ];
@@ -1218,6 +1218,8 @@ const KOFI_URL = "https://ko-fi.com/fistao";
    If the Tally script is not loaded yet, the link opens the same form in a new tab, with the same fields in its address. */
 const FEEDBACK_FORM = "RGp5WQ";
 const CHANGELOG = [
+  { v: "4.63", d: "December 13, 2026", title: "Redridge Mountains to Swamp of Sorrows: the real way", items: [
+    ["fix", "Redridge Mountains to Swamp of Sorrows: the route now follows the real way, a path in the north-east of the valley up to the high road. It takes longer: on foot, Lakeshire to Stonard is now 9 min instead of 7. Thanks to the players who reported it."]] },
   { v: "4.62", d: "December 7, 2026", title: "Rog'mar to Hammerfall: real flight time", items: [
     ["fix", "The flight between Rog'mar and Hammerfall now uses a time measured on Forever (5:28), instead of a guess from the distance. Thanks to the player who sent it."]] },
   { v: "4.61", d: "December 6, 2026", title: "Two new ways from Mulgore", items: [
@@ -1735,6 +1737,16 @@ function render(){ const s=state.sel;
 const norm=s=>s.toLowerCase().replace(/[\u2019'`]/g,"'");
 /* ---------------- route planner ---------------- */
 const GATES=GEO.gates||{};
+/* A way between two zones that is not a straight line (4.63): points walked in the first zone of the key, in order toward the gate,
+   and a factor for the bends of the real path. Redridge to Swamp of Sorrows: from the valley, a path in the north-east up to the
+   high road, then the high road south-east (addon 1.38.9; players on Tally, December 7 and 11, 2026) */
+const GATE_VIA={"redridge|swamp":{pts:[[1910,1080],[1893,1060],[1927,1083],[1944,1126]],k:1.0}};
+const viaOf=(a,b)=>GATE_VIA[a+"|"+b]?{z:a,v:GATE_VIA[a+"|"+b]}:GATE_VIA[b+"|"+a]?{z:b,v:GATE_VIA[b+"|"+a]}:null;
+/* Walking seconds from p (zone from) to q (zone to) through the gate g and any points on the way */
+function crossSec(from,to,p,g,q){ const V=viaOf(from,to); let s=0, c=p;
+  if(V&&V.z===from){ V.v.pts.forEach(x=>{ s+=dist(c,x)*spuZ(from)*V.v.k; c=x; }); s+=dist(c,g)*spuZ(from)*V.v.k; } else s+=dist(c,g)*spuZ(from);
+  c=g; if(V&&V.z===to){ V.v.pts.slice().reverse().forEach(x=>{ s+=dist(c,x)*spuZ(to)*V.v.k; c=x; }); }
+  return s+dist(c,q)*spuZ(to); }
 const NODE_POIS=POIS.filter(p=>["city","port","zep","sky"].includes(p.t)||p.fp);
 const plan={f:"alliance",from:"",to:"",res:null,speed:"foot",auto:true,fp:false,alt:false,opts:false};
 /* Feedback link: helpers live here because they read the planner state */
@@ -1794,7 +1806,7 @@ function buildGraph(f,strict,landK,seaPen,exits){ const A={}; const add=(a,b,w,e
   /* zf: the zone walked across when leaving a place on foot. Its level counts as for a zone entered
      (a level 10 character landed in Theramore by boat was sent across Dustwallow Marsh) */
   const S=spu();
-  LAND_EDGES.forEach(([a,b,via,c,note])=>{ const g=GATES[a+"|"+b]||zc(b); add("z:"+a,"z:"+b,(dist(zc(a),g)*spuZ(a)+dist(g,zc(b))*spuZ(b))*landK,{k:"land",a,b,via,c,note}); });
+  LAND_EDGES.forEach(([a,b,via,c,note])=>{ const g=GATES[a+"|"+b]||zc(b); add("z:"+a,"z:"+b,crossSec(a,b,zc(a),g,zc(b))*landK,{k:"land",a,b,via,c,note}); });
   NODE_POIS.forEach(p=>{ if(p.id!=="feathermoon") add("p:"+p.id,"z:"+p.z,Math.max(30,dist(p.xy,zc(p.z))*spuZ(p.z)*.6),{k:"in"}); }); /* Feathermoon sits on an island: ferry only */
   /* Leaving a zone from a place: straight to its way out, not by the middle of the zone (as the addon
      does): a place near an exit (Grom'gol, at the north of Stranglethorn) was weighed from the middle.
@@ -1802,7 +1814,7 @@ function buildGraph(f,strict,landK,seaPen,exits){ const A={}; const add=(a,b,w,e
   const exitsOf={}; LAND_EDGES.forEach(([a,b,via,c,note])=>{ (exitsOf[a]=exitsOf[a]||[]).push([a,b,via,c,note]); (exitsOf[b]=exitsOf[b]||[]).push([b,a,via,c,note]); });
   if(exits) NODE_POIS.forEach(p=>{ if(p.id==="feathermoon"||!p.z||!ZONES[p.z]) return;
     (exitsOf[p.z]||[]).forEach(([from,to,via,c,note])=>{ const g=GATES[from+"|"+to]||GATES[to+"|"+from]||zc(to);
-      addOne("p:"+p.id,"z:"+to,(dist(p.xy,g)*spuZ(from)+dist(g,zc(to))*spuZ(to))*landK,{k:"land",a:from,b:to,via,c,note},from); }); });
+      addOne("p:"+p.id,"z:"+to,crossSec(from,to,p.xy,g,zc(to))*landK,{k:"land",a:from,b:to,via,c,note},from); }); });
   CITY_LINKS.forEach(([a,b,via,fixed,verb,o])=>{ if(o&&o.f&&o.f!==f) return;
     /* Along a shore, partly swimming: on foot whatever the mount, longer than the straight line */
     if(o&&o.shore){ const foot=z=>(YPU[z]||YPU_DEFAULT)*1.15/7, sec=Math.round(dist(POI[a].xy,POI[b].xy)*(foot(POI[a].z)+foot(POI[b].z))/2*o.shore);
@@ -1872,7 +1884,10 @@ function buildPlan(path,a,b,forced){
   steps.push({sw,t:`Start in ${a.name}`,s:a.type==="poi"?`${TNAME[POI[a.id].t]} in ${ZONES[sz].name}`:`Level ${lvText(ZONES[sz])}`,w:zwarn(ZONES[sz])});
   path.edges.forEach((e,i)=>{ const u=path.nodes[i], v=path.nodes[i+1], last=i===path.edges.length-1;
     if(e.k==="land"){ const z=ZONES[v.slice(2)]; zones.add(z.id); const w=zwarn(z); if(e.note) w.push([e.note,"soft"]);
-      const gp=GATES[e.a+"|"+e.b]||GATES[e.b+"|"+e.a]||nodeXY(v); cur.push(gp); steps.push({t:`Cross into ${z.name}`,s:`Through ${e.via}${z.lv?" · level "+lvText(z):""}`,c:e.c!=="c"?e.c:null,w,sec:take(leg(gp,zoneOfNode(u)))}); }
+      const gp=GATES[e.a+"|"+e.b]||GATES[e.b+"|"+e.a]||nodeXY(v), uz=zoneOfNode(u), V=viaOf(uz,z.id); let ws=0;
+      if(V&&V.z===uz){ V.v.pts.forEach(x=>{ cur.push(x); ws+=leg(x,uz)*V.v.k; }); cur.push(gp); ws+=leg(gp,uz)*V.v.k; } else { cur.push(gp); ws=leg(gp,uz); }
+      steps.push({t:`Cross into ${z.name}`,s:`Through ${e.via}${z.lv?" · level "+lvText(z):""}`,c:e.c!=="c"?e.c:null,w,sec:take(ws)});
+      if(V&&V.z===z.id) V.v.pts.slice().reverse().forEach(x=>{ cur.push(x); pend+=leg(x,z.id)*V.v.k; }); }
     else if(e.k==="in"){ if(v[0]==="p"){ cur.push(nodeXY(v)); const s=leg(nodeXY(v),zoneOfNode(v)); if(!last) steps.push({t:`Make your way to ${nodeName(v)}`,s:`${TNAME[POI[v.slice(2)].t]} in ${ZONES[POI[v.slice(2)].z].name}`,w:[],sec:take(s)}); else pend+=s; } else zones.add(v.slice(2)); }
     else if(e.k==="fly"){ const A=POI[u.slice(2)], B=POI[v.slice(2)]; if(cur.length>1) segs.push({k:"land",pts:cur}); segs.push({k:"air",pts:[A.xy,B.xy]}); cur=[B.xy]; prevPt=B.xy; const xfer=path.edges[i+1]&&path.edges[i+1].k==="fly"; /* changing flights is not a stay in that zone */ if(!xfer) zones.add(B.z); fps.push(A.id,B.id);
       steps.push({t:`Fly from ${A.n} to ${B.n}`,s:e.ft.real?(e.ft.fv?"Flight path - time measured on Forever":"Flight path · time measured in Classic"):"Flight path · estimated time",w:xfer?[]:zwarn(ZONES[B.z]),sec:take(0)+e.ft.sec,fix:e.ft.sec}); }
