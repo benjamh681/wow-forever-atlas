@@ -697,7 +697,8 @@ const ZONES = {
   teldrassil: { name: "Teldrassil", cont: "Kalimdor", lv: [1, 10], faction: "alliance", status: "classic",
     lore: "Night elf starting zone, on the World Tree off the north coast of Kalimdor. Night elves start in Shadowglen, and the capital, Darnassus, stands in its branches.",
     areas: ["Shadowglen (night elf start)", "Dolanaar", "Ban'ethil Barrow Den", "The Oracle Glade"],
-    forever: [{ t: "Starting zones gain new NPCs, quests, recipes and profession hooks alongside the original experience.", c: "o" }] },
+    forever: [{ t: "Starting zones gain new NPCs, quests, recipes and profession hooks alongside the original experience.", c: "o" },
+      { t: "Starting zones have more quests in Forever: players report leaving around level 12, and higher with the new race and class combinations. The zone level range itself is unchanged.", c: "r" }] },
   darkshore: { name: "Darkshore", cont: "Kalimdor", lv: [10, 20], faction: "alliance", status: "classic",
     lore: "Long coastal zone of Highborne ruins and furbolgs. Auberdine is its harbor, with four ship routes in Forever.",
     areas: ["Auberdine", "Ameth'Aran", "Bashal'Aran", "Tower of Althalaxx", "Grove of the Ancients"],
@@ -708,7 +709,8 @@ const ZONES = {
   winterspring: { name: "Winterspring", cont: "Kalimdor", lv: [53, 60], faction: "contested", status: "changed",
     lore: "Snowy zone with the goblin town of Everlook at its center. In the south, Darkwhisper Gorge leads to Mount Hyjal in Forever.",
     areas: ["Everlook", "Frostsaber Rock", "Mazthoril", "Frostwhisper Gorge", "Darkwhisper Gorge"],
-    forever: [{ t: "Darkwhisper Gorge now opens onto Mount Hyjal: players approach the new endgame zone through it.", c: "o" }] },
+    forever: [{ t: "Darkwhisper Gorge now opens onto Mount Hyjal: players approach the new endgame zone through it.", c: "o" },
+      { t: "One of the three entrances to The Barrow Deeps is at the Ruins of Kel'Theril, south of the lake in the middle of the zone.", c: "r" }] },
   felwood: { name: "Felwood", cont: "Kalimdor", lv: [48, 55], faction: "contested", status: "classic",
     lore: "Corrupted forest north of Ashenvale. The Emerald Circle works to cleanse it, and the Shadow Council holds Jaedenar.",
     areas: ["Jaedenar", "Bloodvenom Post", "Talonbranch Glade", "Emerald Sanctuary", "Timbermaw Hold", "Irontree Woods"], forever: [] },
@@ -716,9 +718,8 @@ const ZONES = {
     lore: "The mountain of the World Tree, Nordrassil, where Archimonde was defeated. It opens for the first time in Forever, with a story about the wild gods.",
     areas: ["Darkwhisper Gorge approach", "Nordrassil", "Hyjal Summit (raid)", "The Barrow Deeps entrance (raid)"],
     forever: [
-      { t: "Starting zones have more quests in Forever: players report leaving around level 12, and higher with the new race and class combinations. The zone level range itself is unchanged.", c: "r" },
       { t: "New endgame zone set in the aftermath of the Battle for Mount Hyjal, reached through Darkwhisper Gorge.", c: "o" },
-      { t: "Hosts Hyjal Summit (20 players) and one of the three entrances to The Barrow Deeps (10 players), with Winterspring and Blackmaw Hold. Both open December 9, 2026.", c: "o" },
+      { t: "Hosts Hyjal Summit (20 players) and one of the three entrances to The Barrow Deeps (10 players), with Winterspring and Blackmaw Hold. Both have been open since December 9, 2026.", c: "o" },
       { t: "Multiple questlines, several reputations, solo and group content; story involves the wild gods.", c: "r" },
       { t: "Two flight points: Summit of Eternity and Tainted Foothills, open to both factions. Positions estimated.", c: "r" },
       { t: "'Hyjal Crater' appears in the client as a 5-player queue, alongside a Mak'gora Arena. Not a zone.", c: "r" }] },
@@ -730,7 +731,7 @@ const ZONES = {
     areas: ["Talrendis Point", "Valormok", "Ruins of Eldarath", "Ursolan", "Bay of Storms", "Forlorn Ridge"],
     forever: [
       { t: "The sealed furbolg gate opens: Blackmaw Hold is a new level 55-60 dungeon whose tunnels lead toward The Barrow Deeps.", c: "r" },
-      { t: "Developers said the zone's 'crater-sized hole' of content has been at least partly filled. No specifics yet.", c: "r" }] },
+      { t: "Developers said the zone's 'crater-sized hole' of content has been at least partly filled. It now holds the Blackmaw Hold dungeon.", c: "r" }] },
   stonetalon: { name: "Stonetalon Mountains", cont: "Kalimdor", lv: [15, 27], faction: "contested", status: "classic",
     lore: "Mountain zone where the Venture Company logs and mines. Narrow roads and frequent world PvP.",
     areas: ["Sun Rock Retreat", "Stonetalon Peak", "Windshear Crag", "The Charred Vale", "Mirkfallon Lake"], forever: [] },
@@ -747,26 +748,27 @@ const ZONES = {
     lore: "Tauren starting zone, grassy plains surrounded by mountains. Thunder Bluff is in the north.",
     areas: ["Camp Narache (tauren start)", "Bloodhoof Village", "Red Rocks", "Venture Co. Mine"],
     forever: [{ t: "Starting zones gain new NPCs, quests, recipes and profession hooks alongside the original experience.", c: "o" },
+      { t: "Starting zones have more quests in Forever: players report leaving around level 12, and higher with the new race and class combinations. The zone level range itself is unchanged.", c: "r" },
       { t: "Borders the new zone of Shen'dralas to the west. Whether a direct path exists from Mulgore is not known.", c: "t" }] },
-  shendralas: { name: "Shen'dralas", cont: "Kalimdor", lv: null, lvNote: "Level range not published. Press estimates run from 30 to 50.", faction: "contested", status: "new",
+  shendralas: { name: "Shen'dralas", cont: "Kalimdor", lv: [40, 45], lvNote: "Most quests are level 40 to 45", faction: "contested", status: "new",
     lore: "New zone in Forever, in the mountains between Mulgore and Desolace. Its story follows the Shen'dralar, the Highborne of Eldre'Thalas, and the nearby centaur clans.",
     areas: ["Access from Desolace via the Valley of Bones"],
     forever: [
-      { t: "Starting zones have more quests in Forever: players report leaving around level 12, and higher with the new race and class combinations. The zone level range itself is unchanged.", c: "r" },
       { t: "New zone tied to the Shen'dralar, Eldre'Thalas, Dire Maul and the centaur tribes of the region.", c: "o" },
       { t: "Introduces the NPC Mordent Evenshade; quests reportedly connect to Razorfen Downs and Maraudon.", c: "r" },
-      { t: "Exact borders, hubs and faction status are unknown. The shape drawn here is an estimate.", c: "t" }] },
+      { t: "No flight master in the zone.", c: "r" },
+      { t: "The shape drawn here is an estimate.", c: "t" }] },
   durotar: { name: "Durotar", cont: "Kalimdor", lv: [1, 10], faction: "horde", status: "classic",
     lore: "Orc and troll starting zone. Players start in the Valley of Trials, Orgrimmar is in the north and the Echo Isles lie off the south coast.",
     areas: ["Valley of Trials (orc & troll start)", "Sen'jin Village", "Razor Hill", "Echo Isles", "Tiragarde Keep"],
-    forever: [{ t: "Starting zones gain new NPCs, quests, recipes and profession hooks alongside the original experience.", c: "o" }] },
+    forever: [{ t: "Starting zones gain new NPCs, quests, recipes and profession hooks alongside the original experience.", c: "o" },
+      { t: "Starting zones have more quests in Forever: players report leaving around level 12, and higher with the new race and class combinations. The zone level range itself is unchanged.", c: "r" }] },
   dustwallow: { name: "Dustwallow Marsh", cont: "Kalimdor", lv: [35, 45], faction: "contested", status: "changed",
     lore: "Swamp of black dragonkin and giant spiders. Theramore, Jaina Proudmoore's city, is on the east coast and Onyxia's Lair in the south. Alcaz Island lies offshore.",
     areas: ["Theramore Isle", "Brackenwall Village", "Wyrmbog", "Alcaz Island", "Witch Hill", "The Den of Flame"],
     forever: [
-      { t: "Starting zones have more quests in Forever: players report leaving around level 12, and higher with the new race and class combinations. The zone level range itself is unchanged.", c: "r" },
       { t: "Alcaz Island Prison becomes a dungeon: Defias and naga fight over the prison tied to Varian Wrynn's captivity.", c: "o" },
-      { t: "Onyxia's Lair returns as a 40-player raid on December 9, 2026. Each player needs the Drakefire Amulet to enter.", c: "o" }] },
+      { t: "Onyxia's Lair returned as a 40-player raid on December 9, 2026. Each player needs the Drakefire Amulet to enter.", c: "o" }] },
   feralas: { name: "Feralas", cont: "Kalimdor", lv: [40, 50], faction: "contested", status: "classic",
     lore: "Rainforest with the ruins of Eldre'Thalas, the Dire Maul dungeon. Off the west coast: Sardor Isle with Feathermoon Stronghold in the north, and the naga-held Isle of Dread in the south.",
     areas: ["Feathermoon Stronghold (Sardor Isle)", "Camp Mojache", "The Twin Colossals", "Isle of Dread", "Ruins of Isildien", "Forgotten Coast"],
@@ -848,7 +850,7 @@ const ZONES = {
     forever: [
       { t: "Starting zones have more quests in Forever: players report leaving around level 12, and higher with the new race and class combinations. The zone level range itself is unchanged.", c: "r" },
       { t: "Hall of Thanes, a new dungeon beneath Ironforge: intruders have disturbed the tombs of the dwarven kings.", c: "o" },
-      { t: "Tidegear Coast is a flight point in the game files, but players report no flight master there yet. Its position on the coast is an estimate.", c: "r" },
+      { t: "Tidegear Coast has no flight master. Its position on the coast is an estimate.", c: "r" },
       { t: "Starting zones gain new NPCs, quests, recipes and profession hooks.", c: "o" }] },
   lochmodan: { name: "Loch Modan", cont: "Eastern Kingdoms", lv: [10, 20], faction: "alliance", status: "classic",
     lore: "Highland lake behind the Stonewrought Dam. Thelsamar is the dwarf town, and troggs come out of the Explorers' League digs.",
@@ -874,8 +876,8 @@ const ZONES = {
       { t: "Connected to Burning Steppes, Redridge Mountains, Swamp of Sorrows and Badlands.", c: "o" },
       { t: "Factions present: the Powderfuse goblins, the Twilight's Hammer and the Brotherhood of the Horse.", c: "o" },
       { t: "Expected to be a world PvP hotspot; new reputations to earn.", c: "r" },
-      { t: "Two flight points: Farholde Keep for the Alliance and Rog'mar for the Horde. Players report no flight master at Powderfuse Port yet.", c: "r" },
-      { t: "Coastline, borders and the position of every marker in the zone are estimates until beta maps are verified.", c: "t" }] },
+      { t: "Two flight points: Farholde Keep for the Alliance and Rog'mar for the Horde. Powderfuse Port has no flight master.", c: "r" },
+      { t: "On this hand-drawn map, the coastline, borders and markers of the zone are approximate.", c: "t" }] },
   elwynn: { name: "Elwynn Forest", cont: "Eastern Kingdoms", lv: [1, 10], faction: "alliance", status: "changed",
     lore: "Human starting zone. Players start at Northshire Abbey, Goldshire is the first town and Stormwind City is in the northwest.",
     areas: ["Northshire Abbey (human start)", "Goldshire", "Eastvale Logging Camp", "Fargodeep and Jasperlode mines", "Westbrook Garrison"],
@@ -957,14 +959,14 @@ const POIS = [
   { id: "southshore", n: "Southshore", t: "port", z: "hillsbrad", e: [48.4, 33.9], f: "alliance", isNew: true, d: "Alliance fishing town. In Forever it is a stop on the Menethil to Auberdine route.", c: "o", fp: "alliance" },
   { id: "swharbor", n: "Stormwind Harbor", t: "port", z: "elwynn", e: [35.4, 69.8], f: "alliance", isNew: true, d: "New in Forever. Ship to Auberdine.", c: "o" },
   { id: "bootybay", n: "Booty Bay", t: "port", z: "stv", e: [50.0, 98.1], f: "neutral", d: "Goblin port at the southern tip of Stranglethorn. Boat to Ratchet.", c: "c", fp: "both" },
-  { id: "powderfuse", n: "Powderfuse Port", t: "port", z: "riverglades", e: [98.1, 73.6], f: "neutral", isNew: true, d: "Neutral goblin port of the Powderfuse goblins. Ship to Steamwheedle Port in Tanaris, open to both factions. Players report no flight master here yet. Exact position to be confirmed.", c: "r" },
+  { id: "powderfuse", n: "Powderfuse Port", t: "port", z: "riverglades", e: [98.1, 73.6], f: "neutral", isNew: true, d: "Neutral goblin port of the Powderfuse goblins. Ship to Steamwheedle Port in Tanaris, open to both factions. No flight master here. Position estimated.", c: "r" },
   { id: "farholde", n: "Farholde Keep", t: "town", z: "riverglades", e: [87.5, 76.4], f: "alliance", isNew: true, d: "Alliance hold of the Riverglades and the faction's flight point there, seen in game. Its flights go to Lakeshire, Morgan's Vigil and Thelsamar. Position on this map estimated.", c: "g", fp: "alliance" },
-  { id: "rogmar", n: "Rog'mar", t: "town", z: "riverglades", e: [92.6, 67.4], f: "horde", isNew: true, d: "Horde settlement of the Riverglades and the faction's flight point there. The beta client links it to Stonard, Hammerfall, Kargath and Flame Crest. Position estimated.", c: "r", fp: "horde" },
+  { id: "rogmar", n: "Rog'mar", t: "town", z: "riverglades", e: [92.6, 67.4], f: "horde", isNew: true, d: "Horde settlement of the Riverglades and the faction's flight point there, seen in game. Its flights go to Stonard, Hammerfall, Kargath and Flame Crest. Position on this map estimated.", c: "g", fp: "horde" },
   { n: "Sunnyglade", t: "area", z: "riverglades", e: [91.0, 75.2], isNew: true, d: "Farming town of Stormwind burned by the Old Horde in the First War. In Forever it lies in ruins, held by the Twilight's Hammer. Position estimated.", c: "r" },
   { n: "Bolder'ok", t: "area", z: "riverglades", e: [94.4, 70.0], isNew: true, d: "Settlement of the Bolder'ok ogre clan, allies of the Horde. Position estimated.", c: "r" },
-  { id: "eternity", n: "Summit of Eternity", t: "town", z: "hyjal", k: [65.6, 22.8], isNew: true, d: "Flight point on Mount Hyjal, open to both factions. The beta client links it only to Tainted Foothills; the flight time is estimated from distance. Position estimated.", c: "r", fp: "both" },
-  { id: "taintedfoot", n: "Tainted Foothills", t: "town", z: "hyjal", k: [57.2, 24.9], isNew: true, d: "Flight point on Mount Hyjal, open to both factions: the beta client links it to Everlook in Winterspring (Alliance and Horde flight masters) and to Summit of Eternity. Position estimated.", c: "r", fp: "both" },
-  { id: "tidegear", n: "Tidegear Coast", t: "town", z: "dunmorogh", e: [39.0, 52.6], f: "alliance", isNew: true, d: "On the Dun Morogh coast. A flight point in the game files, but players report no flight master here yet. Position estimated.", c: "r" },
+  { id: "eternity", n: "Summit of Eternity", t: "town", z: "hyjal", k: [65.6, 22.8], isNew: true, d: "Flight point on Mount Hyjal, open to both factions. Its only flight goes to Tainted Foothills; the flight time is estimated from distance. Position estimated.", c: "r", fp: "both" },
+  { id: "taintedfoot", n: "Tainted Foothills", t: "town", z: "hyjal", k: [57.2, 24.9], isNew: true, d: "Flight point on Mount Hyjal, open to both factions. Its flights go to Everlook in Winterspring (Alliance and Horde flight masters) and to Summit of Eternity. Position estimated.", c: "r", fp: "both" },
+  { id: "tidegear", n: "Tidegear Coast", t: "town", z: "dunmorogh", e: [39.0, 52.6], f: "alliance", isNew: true, d: "On the Dun Morogh coast. No flight master here. Position estimated.", c: "r" },
   { id: "uczep", n: "Tirisfal zeppelin towers", t: "zep", z: "tirisfal", e: [47.6, 13.4], f: "horde", d: "Outside the Undercity. Zeppelins to Orgrimmar and Grom'gol.", c: "c" },
   { id: "gromgol", n: "Grom'gol Base Camp", t: "zep", z: "stv", e: [46.6, 89.2], f: "horde", d: "Horde camp in northern Stranglethorn. Zeppelins to Orgrimmar and Tirisfal.", c: "c", fp: "horde" },
 
@@ -1051,7 +1053,7 @@ const POIS = [
   { n: "Scholomance", t: "dungeon", z: "wpl", e: [59.4, 18], lv: [58, 60], c: "c" },
   { n: "Stratholme", t: "dungeon", z: "epl", e: [74.6, 9.4], lv: [58, 60], c: "c" },
   // Classic raids
-  { n: "Onyxia's Lair", t: "raid", z: "dustwallow", k: [68.6, 70.4], lv: [60, 60], d: "40 players, level 60. Opens December 9, 2026. Each player needs the Drakefire Amulet to enter, from a quest chain that starts in the Burning Steppes (Alliance, Helendis Riverhorn) or in Kargath, Badlands (Horde, Warlord Goretooth).", c: "o" },
+  { n: "Onyxia's Lair", t: "raid", z: "dustwallow", k: [68.6, 70.4], lv: [60, 60], d: "40 players, level 60. Open since December 9, 2026. Each player needs the Drakefire Amulet to enter, from a quest chain that starts in the Burning Steppes (Alliance, Helendis Riverhorn) or in Kargath, Badlands (Horde, Warlord Goretooth).", c: "o" },
   { n: "Ahn'Qiraj", t: "raid", z: "silithus", k: [27, 96.6], lv: [60, 60], d: "Ruins (20) and Temple (40). Not open at launch; schedule not announced.", c: "r" },
   { n: "Zul'Gurub", t: "raid", z: "stv", e: [61.4, 87.4], lv: [60, 60], d: "20 players in Classic. Not open at launch; schedule not announced.", c: "r" },
   { n: "Naxxramas", t: "raid", z: "epl", e: [80.5, 12.6], lv: [60, 60], d: "40 players in Classic. Not open at launch; schedule not announced.", c: "r" },
@@ -1066,8 +1068,8 @@ const POIS = [
   { n: "Alcaz Island Prison", t: "dungeon", z: "dustwallow", k: [85, 63], lv: [48, 53], isNew: true, d: "The once-unreachable prison tied to Varian Wrynn's captivity. Defias and naga are fighting over it.", c: "o" },
   { n: "Blackmaw Hold", t: "dungeon", z: "azshara", k: [76.4, 24.2], lv: [55, 60], isNew: true, d: "A furbolg city behind Azshara's sealed gate. Corruption threatens its people, and its tunnels lead toward The Barrow Deeps. Position estimated.", c: "r" },
   { n: "Shaper's Terrace", t: "dungeon", z: "ungoro", k: [46.6, 82.8], lv: [58, 60], isNew: true, d: "Titan facility in the crater's hills, with old machinery and power crystals. Position estimated.", c: "r" },
-  { n: "Hyjal Summit", t: "raid", z: "hyjal", k: [64.5, 21.6], lv: [60, 60], isNew: true, d: "20 players. Opens December 9, 2026. Position estimated.", c: "o" },
-  { n: "The Barrow Deeps", t: "raid", z: "hyjal", k: [59.6, 26.6], lv: [60, 60], isNew: true, d: "10 players. Rumored demon hunter prison. Three entrances, says Blizzard: on Mount Hyjal, in Winterspring and through Blackmaw Hold. Opens December 9, 2026.", c: "o" },
+  { n: "Hyjal Summit", t: "raid", z: "hyjal", k: [64.5, 21.6], lv: [60, 60], isNew: true, d: "20 players. Open since December 9, 2026. The entrance is at the top of Mount Hyjal, near the Summit of Eternity flight point. Position estimated.", c: "o" },
+  { n: "The Barrow Deeps", t: "raid", z: "hyjal", k: [59.6, 26.6], lv: [60, 60], isNew: true, d: "10 players, in the prison beneath Mount Hyjal where Illidan was held. Three entrances: in the hills of east-central Mount Hyjal, at the Ruins of Kel'Theril in Winterspring, and a portal inside Blackmaw Hold. Open since December 9, 2026.", c: "o" },
 
   // Battlegrounds
   { n: "Warsong Gulch", t: "bg", z: "ashenvale", k: [62.5, 39.6], d: "10v10 capture the flag. A winter version of the map was datamined.", c: "c" },
@@ -1218,6 +1220,11 @@ const KOFI_URL = "https://ko-fi.com/fistao";
    If the Tally script is not loaded yet, the link opens the same form in a new tab, with the same fields in its address. */
 const FEEDBACK_FORM = "RGp5WQ";
 const CHANGELOG = [
+  { v: "4.64", d: "December 14, 2026", title: "Raids open, Barrow Deeps entrances, flight times measured on Forever", items: [
+    ["data", "Horde flights now use the times players measured on Forever, in each direction, where we have them: 29 flights so far. Many take longer than in Classic, for example Orgrimmar to Thunder Bluff: 3 min 45 s instead of 3 min 27 s."],
+    ["data", "The three raids have been open since December 9. The Barrow Deeps lists its three entrances: east-central Mount Hyjal, the Ruins of Kel'Theril in Winterspring and a portal inside Blackmaw Hold."],
+    ["data", "Shen'dralas now has a level range, 40 to 45, from its quests."],
+    ["fix", "Outdated notes updated: the four new flight points are described as in game, Powderfuse Port and Tidegear Coast have no flight master, and a starting-zone note shown by mistake on Mount Hyjal, Shen'dralas and Dustwallow Marsh moved to Durotar, Mulgore and Teldrassil."]] },
   { v: "4.63", d: "December 13, 2026", title: "Redridge Mountains to Swamp of Sorrows: the real way", items: [
     ["fix", "Redridge Mountains to Swamp of Sorrows: the route now follows the real way, a path in the north-east of the valley up to the high road. It takes longer: on foot, Lakeshire to Stonard is now 9 min instead of 7. Thanks to the players who reported it."]] },
   { v: "4.62", d: "December 7, 2026", title: "Rog'mar to Hammerfall: real flight time", items: [
@@ -1461,6 +1468,9 @@ const CHANGELOG = [
 const FLIGHT_TIMES = {"horde":{"Bloodvenom Post|The Crossroads":241,"Sun Rock Retreat|The Crossroads":150,"Camp Taurajo|The Crossroads":79,"The Crossroads|Zoram'gar Outpost":228,"Brackenwall Village|The Crossroads":162,"Gadgetzan|The Crossroads":301,"Ratchet|The Crossroads":52,"The Crossroads|Thunder Bluff":159,"The Crossroads|Valormok":168,"Freewind Post|The Crossroads":184,"Splintertree Post|The Crossroads":160,"Orgrimmar|The Crossroads":110,"Kargath|Undercity":488,"Hammerfall|Kargath":259,"Kargath|Thorium Point":56,"Booty Bay|Kargath":406,"Kargath|Stonard":280,"Flame Crest|Kargath":87,"Grom'gol Base Camp|Kargath":313,"Bloodvenom Post|Orgrimmar":252,"Bloodvenom Post|Splintertree Post":333,"Bloodvenom Post|Thunder Bluff":423,"Bloodvenom Post|Valormok":232,"Bloodvenom Post|Everlook":190,"Bloodvenom Post|Ratchet":292,"Bloodvenom Post|Zoram'gar Outpost":471,"Sun Rock Retreat|Thunder Bluff":175,"Sun Rock Retreat|Zoram'gar Outpost":378,"Splintertree Post|Sun Rock Retreat":310,"Orgrimmar|Sun Rock Retreat":260,"Brackenwall Village|Shadowprey Village":416,"Gadgetzan|Shadowprey Village":463,"Shadowprey Village|Valormok":447,"Shadowprey Village|Thunder Bluff":159,"Ratchet|Shadowprey Village":360,"Camp Taurajo|Shadowprey Village":265,"Orgrimmar|Shadowprey Village":385,"Stonard|Thorium Point":286,"Thorium Point|Undercity":566,"Light's Hope Chapel|Thorium Point":559,"Gadgetzan|Ratchet":331,"Ratchet|Sun Rock Retreat":218,"Camp Taurajo|Ratchet":130,"Ratchet|Zoram'gar Outpost":299,"Brackenwall Village|Ratchet":214,"Ratchet|Thunder Bluff":210,"Orgrimmar|Ratchet":161,"Camp Mojache|Ratchet":315,"Brackenwall Village|Gadgetzan":222,"Brackenwall Village|Thunder Bluff":224,"Brackenwall Village|Marshal's Refuge":329,"Brackenwall Village|Orgrimmar":217,"Revantusk Village|Undercity":284,"Hammerfall|Revantusk Village":91,"Booty Bay|Revantusk Village":743,"Revantusk Village|Stonard":631,"Revantusk Village|Tarren Mill":159,"Hammerfall|Tarren Mill":117,"Hammerfall|Stonard":539,"Flame Crest|Hammerfall":344,"Hammerfall|Undercity":259,"Light's Hope Chapel|Undercity":261,"Booty Bay|Hammerfall":668,"Booty Bay|Stonard":260,"Booty Bay|Thorium Point":462,"Booty Bay|Grom'gol Base Camp":81,"Tarren Mill|The Sepulcher":95,"The Sepulcher|Undercity":106,"Booty Bay|Flame Crest":472,"Flame Crest|Stonard":197,"Flame Crest|Grom'gol Base Camp":401,"Marshal's Refuge|Orgrimmar":462,"Nighthaven|Orgrimmar":370,"Freewind Post|Orgrimmar":294,"Gadgetzan|Orgrimmar":350,"Camp Taurajo|Orgrimmar":200,"Orgrimmar|Zoram'gar Outpost":250,"Orgrimmar|Valormok":99,"Orgrimmar|Thunder Bluff":207,"Everlook|Orgrimmar":304,"Orgrimmar|Splintertree Post":89,"Camp Mojache|Orgrimmar":361,"Everlook|Ratchet":357,"Everlook|Nighthaven":134,"Tarren Mill|Undercity":139,"Gadgetzan|Marshal's Refuge":108,"Gadgetzan|Valormok":448,"Gadgetzan|Thunder Bluff":290,"Freewind Post|Gadgetzan":87,"Camp Taurajo|Gadgetzan":223,"Gadgetzan|Splintertree Post":439,"Camp Mojache|Gadgetzan":200,"Freewind Post|Thunder Bluff":204,"Freewind Post|Ratchet":245,"Freewind Post|Sun Rock Retreat":343,"Freewind Post|Shadowprey Village":323,"Camp Taurajo|Freewind Post":125,"Freewind Post|Splintertree Post":356,"Camp Taurajo|Thunder Bluff":87,"Thunder Bluff|Zoram'gar Outpost":389,"Thunder Bluff|Valormok":257,"Splintertree Post|Thunder Bluff":296,"Nighthaven|Thunder Bluff":543,"Grom'gol Base Camp|Stonard":189,"Grom'gol Base Camp|Tarren Mill":704,"Kargath|Tarren Mill":376,"Stonard|Undercity":782,"Light's Hope Chapel|Stonard":774,"Stonard|Tarren Mill":663,"Freewind Post|Zoram'gar Outpost":412,"Splintertree Post|Zoram'gar Outpost":166,"Camp Taurajo|Zoram'gar Outpost":318,"Marshal's Refuge|Ratchet":443,"Splintertree Post|Valormok":94,"Valormok|Zoram'gar Outpost":253,"Ratchet|Valormok":223,"Camp Mojache|Valormok":423,"Nighthaven|Ratchet":404,"Camp Mojache|Marshal's Refuge":307,"Brackenwall Village|Camp Mojache":421,"Camp Mojache|The Crossroads":263,"Camp Mojache|Thunder Bluff":259,"Camp Mojache|Shadowprey Village":201},"alliance":{"Booty Bay|Nethergarde Keep":266,"Booty Bay|Stormwind City":220,"Booty Bay|Darkshire":171,"Booty Bay|Sentinel Hill":181,"Menethil Harbor|Refuge Pointe":113,"Ironforge|Refuge Pointe":253,"Aerie Peak|Refuge Pointe":72,"Refuge Pointe|Thelsamar":164,"Refuge Pointe|Southshore":74,"Everlook|Talrendis Point":176,"Auberdine|Nighthaven":142,"Everlook|Talonbranch Glade":121,"Ironforge|Thorium Point":94,"Morgan's Vigil|Thorium Point":96,"Auberdine|Rut'theran Village":84,"Auberdine|Stonetalon Peak":177,"Astranaar|Auberdine":148,"Auberdine|Theramore Isle":620,"Auberdine|Nijel's Point":291,"Aerie Peak|Southshore":68,"Aerie Peak|Chillwind Camp":54,"Ironforge|Light's Hope Chapel":369,"Lakeshire|Stormwind City":113,"Lakeshire|Thelsamar":415,"Lakeshire|Sentinel Hill":130,"Darkshire|Lakeshire":60,"Lakeshire|Menethil Harbor":441,"Morgan's Vigil|Stormwind City":151,"Lakeshire|Morgan's Vigil":64,"Menethil Harbor|Stormwind City":261,"Menethil Harbor|Thelsamar":153,"Ironforge|Menethil Harbor":89,"Darkshire|Menethil Harbor":361,"Menethil Harbor|Southshore":107,"Ironforge|Stormwind City":210,"Darkshire|Ironforge":312,"Ironforge|Thelsamar":101,"Chillwind Camp|Ironforge":294,"Ironforge|Southshore":206,"Gadgetzan|Theramore Isle":154,"Nijel's Point|Theramore Isle":308,"Thalanaar|Theramore Isle":159,"Ratchet|Theramore Isle":106,"Rut'theran Village|Theramore Isle":704,"Chillwind Camp|Southshore":85,"Astranaar|Rut'theran Village":231,"Gadgetzan|Ratchet":261,"Ratchet|Stonetalon Peak":437,"Astranaar|Ratchet":284,"Ratchet|Thalanaar":268,"Ratchet|Talrendis Point":132,"Feathermoon Stronghold|Thalanaar":155,"Gadgetzan|Thalanaar":171,"Gadgetzan|Talonbranch Glade":670,"Darkshire|Sentinel Hill":93,"Darkshire|Stormwind City":88,"Morgan's Vigil|Nethergarde Keep":207,"Lakeshire|Nethergarde Keep":150,"Nighthaven|Rut'theran Village":152,"Stormwind City|Thelsamar":317,"Gadgetzan|Nijel's Point":464,"Nijel's Point|Stonetalon Peak":120,"Astranaar|Nijel's Point":273,"Nijel's Point|Ratchet":422,"Feathermoon Stronghold|Nijel's Point":227,"Nijel's Point|Rut'theran Village":367,"Sentinel Hill|Stormwind City":78,"Southshore|Stormwind City":443,"Astranaar|Stonetalon Peak":154,"Sentinel Hill|Thelsamar":389,"Ironforge|Sentinel Hill":337,"Cenarion Hold|Feathermoon Stronghold":175}};
 /* Flight times measured on Forever, one time for both ways like FLIGHT_TIMES. Rog'mar - Hammerfall: a player on Tally, December 6, 2026 ("exactly 5:28", Horde, without Frequent Flier) */
 const FLIGHT_TIMES_FOREVER = {"horde":{"Hammerfall|Rog'mar":328}};
+/* Flights timed on Forever by players, one way ("from>to", seconds), Horde (4.64): the same times as the addon's
+   flights measured on Forever. They win over Classic times; the other way keeps its own time */
+const FLIGHT_TIMES_DIR = {"horde":{"Booty Bay>Grom'gol Base Camp":102,"Camp Mojache>Freewind Post":107,"Camp Taurajo>The Crossroads":79,"Camp Taurajo>Thunder Bluff":114,"Freewind Post>Camp Taurajo":137,"Freewind Post>Thunder Bluff":226,"Orgrimmar>Brackenwall Village":228,"Orgrimmar>Gadgetzan":417,"Orgrimmar>The Crossroads":110,"Orgrimmar>Thunder Bluff":225,"Ratchet>The Crossroads":68,"Rog'mar>Hammerfall":328,"Shadowprey Village>Camp Mojache":196,"Shadowprey Village>Thunder Bluff":178,"Stonard>Rog'mar":170,"Tarren Mill>The Sepulcher":74,"Tarren Mill>Undercity":139,"The Crossroads>Camp Taurajo":90,"The Crossroads>Orgrimmar":142,"The Crossroads>Ratchet":52,"The Crossroads>Thunder Bluff":182,"The Sepulcher>Tarren Mill":74,"The Sepulcher>Undercity":112,"Thunder Bluff>Orgrimmar":207,"Thunder Bluff>Sun Rock Retreat":181,"Undercity>Hammerfall":300,"Undercity>Tarren Mill":141,"Undercity>The Sepulcher":106,"Zoram'gar Outpost>The Crossroads":228}};
 
 
 (function(){
@@ -1562,7 +1572,7 @@ const flightEls={};
 POIS.filter(p=>p.fp).forEach(p=>{ const g=el("g",{class:"poi fpb","data-p":p.id,tabindex:0,role:"button","aria-label":`${p.n}, ${FPNAME[p.fp]}`},$("#gFlights"));
   g.innerHTML=`<g transform="translate(${RAD[p.t]+4} ${-RAD[p.t]-4})">${fpIcon(p.fp)}</g><text class="plabel" x="${RAD[p.t]+15}" y="4">${esc(p.n)}</text>`; g._p=p; flightEls[p.id]=g; });
 const contOf=p=>p.k?"k":"e";
-function flightTime(f,a,b){ const k=[a.n,b.n].sort().join("|"); const fv=(FLIGHT_TIMES_FOREVER[f]||{})[k]; if(fv) return {sec:fv,real:true,fv:true}; const m=(FLIGHT_TIMES[f]||{})[k]||(a.fp==="both"&&b.fp==="both"?((FLIGHT_TIMES.alliance||{})[k]||(FLIGHT_TIMES.horde||{})[k]):0);
+function flightTime(f,a,b){ const dv=(FLIGHT_TIMES_DIR[f]||{})[a.n+">"+b.n]; if(dv) return {sec:dv,real:true,fv:true}; const k=[a.n,b.n].sort().join("|"); const fv=(FLIGHT_TIMES_FOREVER[f]||{})[k]; if(fv) return {sec:fv,real:true,fv:true}; const m=(FLIGHT_TIMES[f]||{})[k]||(a.fp==="both"&&b.fp==="both"?((FLIGHT_TIMES.alliance||{})[k]||(FLIGHT_TIMES.horde||{})[k]):0);
   return m?{sec:m,real:true}:{sec:Math.round(dist(a.xy,b.xy)*.78+10),real:false}; }
 
 /* ---------------- view transform ---------------- */
@@ -1656,7 +1666,7 @@ function renderPoi(p){ const z=p.z&&ZONES[p.z]; const rts=ROUTES.filter(r=>[r.fr
 function flightSection(p){ const facs=p.fp==="both"?["alliance","horde"]:[p.fp];
   const rows=f=>POIS.filter(q=>q.fp&&q!==p&&(q.fp==="both"||q.fp===f)&&contOf(q)===contOf(p)).map(q=>({q,ft:flightTime(f,p,q)})).filter(x=>x.ft.real).sort((a,b)=>a.ft.sec-b.ft.sec).slice(0,8);
   let anyFv=false; facs.forEach(f=>rows(f).forEach(x=>{ if(x.ft.fv) anyFv=true; }));
-  return `<h2>Flight master</h2><p class="areas">${FPNAME[p.fp]}. ${seal("c")} Classic network, plus ${seal("r")} six flight points found in the beta client: three in the Riverglades, two on Mount Hyjal and one in Dun Morogh.</p>`+
+  return `<h2>Flight master</h2><p class="areas">${FPNAME[p.fp]}. ${seal("c")} Classic network, plus ${seal("r")} four new flight points: two in the Riverglades and two on Mount Hyjal.</p>`+
    facs.map(f=>{ const r=rows(f); return r.length?`${facs.length>1?`<p class="areas" style="margin:10px 0 2px;font-weight:600">${FSHORT[f]}</p>`:""}${r.map(x=>`<button class="place" data-goto="${x.q.id}"><svg class="ico" viewBox="-11 -11 22 22">${fpIcon(x.q.fp)}</svg><span class="pn">${esc(x.q.n)}</span><span class="pm">${fmtMin(x.ft.sec)}</span></button>`).join("")}`:""; }).join("")+
    `<p class="areas" style="margin-top:8px">${anyFv?"Flight times measured in Classic by the InFlight addon community, and on Forever by players.":"Flight times measured in Classic by the InFlight addon community."}</p>`; }
 
@@ -1711,11 +1721,11 @@ function renderAbout(){
    ${sec("labels","How to read the labels","Official, Reported, To confirm, Classic",
      `<p>This is a fan-made map, assembled from public information since September 17, 2026, the day the beta opened, and corrected along the way with feedback from players. Much of it will change.</p><ul class="facts">${Object.entries(CONF).map(([k,v])=>`<li>${seal(k)}${esc(v[1])}.</li>`).join("")}</ul>`)}
    ${sec("times","Travel times","Where the minutes come from",
-     `<p>Flight times are the ones the Classic community timed, 291 of them; where a pair was never timed, the time is estimated from distance and says so. Walking and riding times use the real size of each zone, measured in game with the Travelcraft addon, at run speed with a margin for winding roads. Expect them to be right within a quarter, not to the second.</p><p>Ships and zeppelins count two minutes on board plus up to five of waiting. A route that changes continent by sea has to save real time to win, so the planner does not send you back and forth for a minute. Mount speeds come from datamining: reported, not confirmed by Blizzard. If you time a trip in the beta and the planner is off, say so.</p>`)}
+     `<p>Flight times are the ones the Classic community timed, 291 of them, and the ones players timed on Forever; where a pair was never timed, the time is estimated from distance and says so. Walking and riding times use the real size of each zone, measured in game with the Travelcraft addon, at run speed with a margin for winding roads. Expect them to be right within a quarter, not to the second.</p><p>Ships and zeppelins count two minutes on board plus up to five of waiting. A route that changes continent by sea has to save real time to win, so the planner does not send you back and forth for a minute. Mount speeds come from datamining: reported, not confirmed by Blizzard. If you time a trip in game and the planner is off, say so.</p>`)}
    ${sec("map","About the map itself","Drawn by hand, not traced from game files",
      `<p>The continents are redrawn by hand in the spirit of the Classic world map. They are not traced from game files. Borders of the new zones, the position of new dungeons and every sea lane are approximations. Zephras Isle lies in Skywall; it is drawn in the Great Sea so it has somewhere to live.</p>`)}
-   ${sec("fp","New flight points","Six points seen in the beta client",
-     `<p>Six flight points appear in the beta client and in the zone pages built from it: Farholde Keep, Rog'mar and Powderfuse Port in the Riverglades, Summit of Eternity and Tainted Foothills on Mount Hyjal, and Tidegear Coast in Dun Morogh. Blizzard has not announced them, no one has timed a flight from them, and their positions on this map are estimates. The two Hyjal points serve both factions. Players report no flight master yet at Powderfuse Port and Tidegear Coast, so the planner does not fly from them.</p>`)}
+   ${sec("fp","New flight points","Four new points in Forever",
+     `<p>Four flight points are new in Forever: Farholde Keep (Alliance) and Rog'mar (Horde) in the Riverglades, and Summit of Eternity and Tainted Foothills on Mount Hyjal, which serve both factions. Their positions on this map are estimates. Powderfuse Port and Tidegear Coast are in the game files but have no flight master, so the planner does not fly from them.</p>`)}
    ${sec("sources","Sources",`${SOURCES.length} public sources`,
      `<ul class="facts">${SOURCES.map(x=>`<li><a href="${x[1]}" target="_blank" rel="noopener">${esc(x[0])}</a></li>`).join("")}</ul>`)}
    </div></div>
@@ -1826,7 +1836,11 @@ function buildGraph(f,strict,landK,seaPen,exits){ const A={}; const add=(a,b,w,e
   NODE_POIS.forEach(p=>{ if(p.z&&ZONES[p.z]) (inZone[p.z]=inZone[p.z]||[]).push(p); });
   Object.entries(inZone).forEach(([zid,list])=>{ for(let i=0;i<list.length;i++) for(let j=i+1;j<list.length;j++)
     add("p:"+list[i].id,"p:"+list[j].id,Math.max(20,dist(list[i].xy,list[j].xy)*spuZ(list[i].z)*landK),{k:"in"},zid); });
-  if(plan.fp){ const fm=POIS.filter(p=>p.fp&&(p.fp==="both"||p.fp===f)); for(let i=0;i<fm.length;i++) for(let j=i+1;j<fm.length;j++) if(contOf(fm[i])===contOf(fm[j])&&fpLinked(fm[i],fm[j])){ const ft=flightTime(f,fm[i],fm[j]); if(ft.real||fpDirect(f,fm[i],fm[j])) add("p:"+fm[i].id,"p:"+fm[j].id,ft.sec+25,{k:"fly",ft}); } }
+  if(plan.fp){ const fm=POIS.filter(p=>p.fp&&(p.fp==="both"||p.fp===f)); for(let i=0;i<fm.length;i++) for(let j=i+1;j<fm.length;j++) if(contOf(fm[i])===contOf(fm[j])&&fpLinked(fm[i],fm[j])){ const a=fm[i], b=fm[j], ft=flightTime(f,a,b), bt=flightTime(f,b,a);
+    /* A flight timed one way on Forever: each way gets its own time (4.64) */
+    if(!(ft.real||bt.real||fpDirect(f,a,b))) continue;
+    if(ft.sec===bt.sec&&!!ft.fv===!!bt.fv) add("p:"+a.id,"p:"+b.id,ft.sec+25,{k:"fly",ft});
+    else { addOne("p:"+a.id,"p:"+b.id,ft.sec+25,{k:"fly",ft}); addOne("p:"+b.id,"p:"+a.id,bt.sec+25,{k:"fly",ft:bt}); } } }
   ROUTES.forEach(r=>{ const ok=r.f==="neutral"||r.f===f; if(strict&&!ok) return; if(r.skyborne&&(!ok||!plan.sky)) return; /* Skyborne-only links: used only for trips to or from Zephras Isle, where the traveler must be a Skyborne */ const stops=[r.from,...(r.stops||[]),r.to];
     for(let i=0;i<stops.length-1;i++) { const rd=rideOf(r), cross=contOf(POI[stops[i]])!==contOf(POI[stops[i+1]]); (r.oneway?addOne:add)("p:"+stops[i],"p:"+stops[i+1],rd[0]+(rd[1]+rd[2])/2+(ok?0:1800)+(cross&&seaPen?SEA_PEN:0),{k:"ride",r,ok,cross}); } });
   return A; }
@@ -2024,7 +2038,7 @@ function renderPlan(){ const r=plan.res;
        <div class="ab-label" style="margin:20px 2px 6px">The way</div>
        <ol class="steps">${r.steps.map(s=>`<li class="${s.end?"end":""}"><div class="st-t">${esc(s.t)}<span class="st-m">${s.ride?(s.ride[1]===s.ride[2]?fmtMin(s.ride[0]+s.ride[1]):fmtMin(s.ride[0]+s.ride[1]).replace(" min","")+"\u2013"+fmtMin(s.ride[0]+s.ride[2])):(s.sec>20?"\u2248 "+fmtMin(s.sec):"")}</span></div><div class="st-s">${esc(s.s)}${s.c?seal(s.c):""}</div>${s.w.map(([m,k,t])=>`<span class="warn ${k}">${esc(m)}</span>`+(t==="foe"&&s.sw?` <button class="linkish" data-pf="${foe(plan.f)}">${foe(plan.f)==="horde"?"Playing Horde? Switch":"Playing Alliance? Switch"}</button>`:"")).join("")}</li>`).join("")}</ol>
        <div class="actrow"><button class="btn" id="planCopy">Copy link to this route</button>${reportLink("route")}</div>
-       <details class="fine"><summary>How these times are estimated</summary><p>Times are estimates, give or take a quarter. The map is drawn by hand: flight times come from 291 real Classic flights, and walking times from the real size of each zone, measured in game. Ships and zeppelins count up to five minutes of waiting. Mount speeds (60% at level 40, 100% at level 60) come from datamining, not from Blizzard. The planner avoids bouncing between continents: a route that crosses the sea more often has to be clearly faster to win, and when it is, you are told. Where a pair of flight points was never timed, the time is estimated from distance and says so. The six flight points found in the beta client are datamined, so their durations here are estimated. New-zone links are as reliable as their label says.</p><p>Tauren: since the October 26 update, Plainsrunning makes a Tauren up to 60% faster on foot the longer they keep running. The map uses the same running speed for every race, so a long walk can take a Tauren about a third less time than shown. The addon counts it.</p></details>
+       <details class="fine"><summary>How these times are estimated</summary><p>Times are estimates, give or take a quarter. The map is drawn by hand: flight times come from 291 real Classic flights and from flights timed on Forever by players, and walking times from the real size of each zone, measured in game. Ships and zeppelins count up to five minutes of waiting. Mount speeds (60% at level 40, 100% at level 60) come from datamining, not from Blizzard. The planner avoids bouncing between continents: a route that crosses the sea more often has to be clearly faster to win, and when it is, you are told. Where a pair of flight points was never timed, the time is estimated from distance and says so. Flights to and from the new flight points are estimated unless a player timed them. New-zone links are as reliable as their label says.</p><p>Tauren: since the October 26 update, Plainsrunning makes a Tauren up to 60% faster on foot the longer they keep running. The map uses the same running speed for every race, so a long walk can take a Tauren about a third less time than shown. The addon counts it.</p></details>
        <div class="tail">${addonCard("route")}<p class="kofiline">Travelcraft is free. Found this route useful? <a href="${KOFI_URL}" target="_blank" rel="noopener" data-gc="kofi-route">Buy me a flight on Ko-fi</a>.</p></div>`}`; if(SEO_BLOCK) sheet.appendChild(SEO_BLOCK); }
 
 /* ---------------- selection ---------------- */
