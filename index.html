@@ -1220,6 +1220,8 @@ const KOFI_URL = "https://ko-fi.com/fistao";
    If the Tally script is not loaded yet, the link opens the same form in a new tab, with the same fields in its address. */
 const FEEDBACK_FORM = "RGp5WQ";
 const CHANGELOG = [
+  { v: "4.65", d: "December 15, 2026", title: "How long with flight paths", items: [
+    ["new", "With flight paths off, a route now shows how long it takes with them when they would save at least a minute, with a button to turn them on."]] },
   { v: "4.64", d: "December 14, 2026", title: "Raids open, Barrow Deeps entrances, flight times measured on Forever", items: [
     ["data", "Horde flights now use the times players measured on Forever, in each direction, where we have them: 29 flights so far. Many take longer than in Classic, for example Orgrimmar to Thunder Bluff: 3 min 45 s instead of 3 min 27 s."],
     ["data", "The three raids have been open since December 9. The Barrow Deeps lists its three entrances: east-central Mount Hyjal, the Ruins of Kel'Theril in Winterspring and a portal inside Blackmaw Hold."],
@@ -1941,7 +1943,12 @@ function planHash(){ const q=new URLSearchParams({from:plan.from,to:plan.to,f:pl
 function syncHash(){ try{ history.replaceState(null,"",plan.res&&plan.res.ok&&state.tab==="plan"?planHash():location.pathname+location.search+(state.tab==="addon"?"#addon":"")); }catch(e){} }
 function loadHash(){ if(location.hash.length<2) return false; const q=new URLSearchParams(location.hash.slice(1)); if(!q.get("from")||!q.get("to")) return false;
   plan.from=q.get("from"); plan.to=q.get("to"); if(q.get("f")==="horde"||q.get("f")==="alliance") plan.f=q.get("f"); if(SPEEDS[q.get("by")]){plan.speed=q.get("by");plan.auto=false;} plan.fp=q.get("fp")==="1"; plan.alt=q.get("alt")==="1"; return true; }
-function runPlan(){ plan.res=(plan.from&&plan.to)?computePlan():null; plan.shown=plan.res&&plan.res.ok?[(plan.from||"").trim(),(plan.to||"").trim()]:null; clearMarks(); state.sel=null; state.tab="plan"; render(); drawPlan(); paint(); restyle(); if(plan.res&&plan.res.ok){ fitPlan(); const e=$(".eta"); if(e&&innerWidth<860) sheet.scrollTop=e.offsetTop-sheet.offsetTop-12; } syncHash(); }
+/* 4.65: with flight paths off, the same trip with them; shown when they save at least a minute */
+function withFlights(){ const keep={fp:plan.fp,alt:plan.alt,sky:plan.sky}; let r=null; plan.fp=true; plan.alt=false;
+  try{ r=computePlan(); }catch(e){ r=null; } plan.fp=keep.fp; plan.alt=keep.alt; plan.sky=keep.sky; return r&&r.ok?r:null; }
+function runPlan(){ plan.res=(plan.from&&plan.to)?computePlan():null;
+  if(plan.res&&plan.res.ok&&!plan.fp){ const w=withFlights(), t=plan.res.time.mid; if(w&&w.fps.length&&!(w.forced&&!plan.res.forced)&&w.time.mid>=60&&t-w.time.mid>=60&&fmtMin(w.time.mid)!==fmtMin(t)) plan.res.fpGain=w.time.mid; }
+  plan.shown=plan.res&&plan.res.ok?[(plan.from||"").trim(),(plan.to||"").trim()]:null; clearMarks(); state.sel=null; state.tab="plan"; render(); drawPlan(); paint(); restyle(); if(plan.res&&plan.res.ok){ fitPlan(); const e=$(".eta"); if(e&&innerWidth<860) sheet.scrollTop=e.offsetTop-sheet.offsetTop-12; } syncHash(); }
 function openPlan(){ state.tab="plan"; runPlan(); }
 
 function newList(){ const nz=Object.values(ZONES).filter(z=>z.status==="new");
@@ -2032,6 +2039,7 @@ function renderPlan(){ const r=plan.res;
      :!r.ok?(r.msg?`<p class="warn" style="margin-top:14px;font-size:15px">${esc(r.msg)}</p>`:"")
      :`${r.forced?`<p class="warn" style="margin-top:14px;font-size:14px">There is no ${FSHORT[plan.f]}-friendly way to make this trip. This route uses enemy transport.</p>`:""}
        <div class="eta"><div class="eta-n">About ${fmtMin(r.time.mid)}</div><div class="eta-s">${[fmtMin(r.time.lo)!==fmtMin(r.time.hi)?`Between ${fmtMin(r.time.lo)} and ${fmtMin(r.time.hi)}`:"",r.steps.some(s=>s.sec>20&&!s.fix&&!s.ride)?SPEEDS[plan.speed][0].toLowerCase():"",plan.fp?"with flight paths":"no flight paths",r.time.rides?"depends on how long you wait for transport":""].filter(Boolean).join(" \u00b7 ")}</div></div>
+       ${r.fpGain?`<div class="altnote">With flight paths: about ${fmtMin(r.fpGain)}. <button class="linkish" id="planFpOn" data-gc="fp-hint">I have the flight paths</button></div>`:""}
        ${gettingThere(r)}
        ${r.levelDetour?`<div class="altnote">A longer way round (${fmtMin(r.levelDetour)} more) keeps you out of zones far above level ${state.level}.</div>`:""}
        ${r.other?`<div class="altnote">${r.isAlt?`This is the quickest route on paper, but it crosses the sea ${r.crossings} times and only works out if you catch every ship. The steadier way takes about ${fmtMin(r.other.time.mid)}.`:`There is a quicker way on paper, about ${fmtMin(r.other.time.mid)}, but it crosses the sea ${r.other.crossings} times and depends on catching every ship.`} <button class="linkish" id="planAlt">${r.isAlt?"Show the steadier route":"Show it anyway"}</button></div>`:""}
@@ -2124,6 +2132,7 @@ sheet.addEventListener("click",ev=>{ const b=ev.target.closest("button"); if(!b)
   else if(b.id==="planCopy"){const url=location.origin+location.pathname+planHash();const done=()=>{b.textContent="Link copied";setTimeout(()=>{if(b.isConnected)b.textContent="Copy link to this route";},1800);};
     if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done,()=>prompt("Copy this link:",url)); else prompt("Copy this link:",url);}
   else if(b.id==="planAlt"){plan.alt=!plan.alt;runPlan();}
+  else if(b.id==="planFpOn"){ readPlanInputs(); plan.fp=true; savePlan(); runPlan(); }
   else if(b.dataset.dj){plan.to=b.dataset.dj;readPlanFromOnly();plan.alt=false;runPlan();}
   else if(b.id==="djAll"){state.djAll=!state.djAll;render();}
   else if(b.id==="planGo"){readPlanInputs(); if(!(plan.from||"").trim()||!(plan.to||"").trim()){ nudgeMissing(); return; } plan.alt=false;runPlan();} else if(b.id==="planSwap"){readPlanInputs();[plan.from,plan.to]=[plan.to,plan.from];runPlan();}
