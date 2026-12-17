@@ -12,8 +12,12 @@ def mins(eta):
     m=re.search(r'(\d+)\s*min',eta or ''); h=re.search(r'(\d+)\s*h',eta or '')
     return (int(h.group(1))*60 if h else 0)+(int(m.group(1)) if m else 0)
 def fmt(n): return f"{n} min" if n<60 else f"{n//60} h {n%60:02d}"
-CONF_RE={'en':r'(Official|Reported|To confirm|Classic)$','fr':r'(Officiel|Signalé|À confirmer|Classic)$','es':r'(Oficial|Reportado|Por confirmar|Classic)$','de':r'(Offiziell|Gemeldet|Unbestätigt|Classic)$'}
-def fix_sub(L,s): return re.sub(r'(\S)'+CONF_RE[L],r'\1 · \2',s)
+# 4.67: no more status labels (the game is live). The step texts read from the map may still end with one,
+# glued on ("New in ForeverOfficial") or after a dot (" · Official"): it is left out
+CONF_RE={'en':r'(Official|Reported|To confirm|Confirmed)$','fr':r'(Officiel|Signalé|À confirmer|Confirmé)$','es':r'(Oficial|Reportado|Por confirmar|Confirmado)$','de':r'(Offiziell|Gemeldet|Unbestätigt|Bestätigt)$'}
+def fix_sub(L,s):
+    s=re.sub(r'\s*·\s*'+CONF_RE[L],'',s)
+    return re.sub(r'(\S)'+CONF_RE[L],r'\1',s)
 TRANSPORT=re.compile(r'\b(ship|zeppelin|tram|portal|airship|skyship|boat|bateau|zeppelin|tram|portail|dirigeable|vaisseau|barco|zepelín|tren|portal|dirigible|nave)\b',re.I)
 def url(L,kind,slug=None):
     t=T[L]; base={'home':t['home'],'routes':t['routes'],'flights':t['flights'],'dungeons':t['dungeons']}[kind]
@@ -208,11 +212,7 @@ for L in LANGS:
                 nw=f'<span class="new">{e(t["new"])}</span>' if m['isNew'] else ''
                 if m['fl']: inner='<div class="fl">'+''.join(f'<span>{e(n)}<em>{e(tm)}</em></span>' for n,tm in m['fl'])+'</div>'
                 else:
-                    lead=m.get('lead') or ''; tag=''
-                    for k in ['Official','Reported','To confirm','Confirmed']:
-                        v=t['conf'][k]
-                        if lead.startswith(v+' '): tag=f'<span class="conf">{e(v)}</span>'; lead=lead[len(v)+1:]
-                    inner=f'<div class="note">{tag}{e(lead)}</div>'
+                    inner=f'<div class="note">{e(m.get("lead") or "")}</div>'
                 cards+=f'<details class="fm f-{m["fp"]}" data-f="{m["fp"]}"><summary>{e(m["tn"])}{nw}<span class="ft">{e(t["fp_f"][m["fp"]])}</span></summary>{inner}</details>'
             rows+=f'<div class="zone"><div><div class="zn">{e(z0["zn"])}{znew}</div><div class="zl">{e(lvt)}</div></div><div class="fms">{cards}</div></div>'
         secs+=f'<section><h2>{e(cname)}</h2><div class="card">{rows}</div></section>'
