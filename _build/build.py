@@ -210,7 +210,7 @@ for L in LANGS:
             cards=''
             for m in fms:
                 nw=f'<span class="new">{e(t["new"])}</span>' if m['isNew'] else ''
-                if m['fl']: inner='<div class="fl">'+''.join(f'<span>{e(n)}<em>{e(tm)}</em></span>' for n,tm in m['fl'])+'</div>'
+                if m['fl']: inner='<div class="fl">'+''.join(f'<span>{e(n)}<em>{e(tm)}</em></span>' for n,tm in m['fl'])+'</div>'+(f'<div class="note">{e(m["lead"])}</div>' if m['isNew'] and m.get('lead') else '')  # a new one: its other flights are in the text
                 else:
                     inner=f'<div class="note">{e(m.get("lead") or "")}</div>'
                 cards+=f'<details class="fm f-{m["fp"]}" data-f="{m["fp"]}"><summary>{e(m["tn"])}{nw}<span class="ft">{e(t["fp_f"][m["fp"]])}</span></summary>{inner}</details>'
